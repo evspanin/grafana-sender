@@ -1,4 +1,4 @@
-# grafana-sender
+# opensearch-reports-cli
 
 
 
@@ -15,14 +15,14 @@ Already a pro? Just edit this README.md and make it your own. Want to make it ea
 
 ```
 cd existing_repo
-git remote add origin https://gitlab.com/evspanin/grafana-sender.git
+git remote add origin https://gitlab.com/evspanin/opensearch-reports-cli.git
 git branch -M main
 git push -uf origin main
 ```
 
 ## Integrate with your tools
 
-* [Set up project integrations](https://gitlab.com/evspanin/grafana-sender/-/settings/integrations)
+* [Set up project integrations](https://gitlab.com/evspanin/opensearch-reports-cli/-/settings/integrations)
 
 ## Collaborate with your team
 

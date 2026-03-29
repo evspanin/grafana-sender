@@ -1,0 +1,55 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: grafana-sender-report
+  namespace: ""
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: grafana-sender-report
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        app: grafana-sender-report
+    spec:
+      volumes:
+        - name: config-volume
+          projected:
+            sources:
+              - configMap:
+                  name: grafana-sender-report-config
+            defaultMode: 420
+      containers:
+        - name: grafana-sender-report
+          image: osreportstool/grafana-sender:1.0.0
+          envFrom:
+            - secretRef:
+                name: grafana-sender-report-secrets
+          resources:
+            limits:
+              cpu: 200m
+              memory: 256Mi
+            requests:
+              cpu: 100m
+              memory: 128Mi
+          volumeMounts:
+            - name: config-volume
+              readOnly: true
+              mountPath: /etc/config
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          imagePullPolicy: Always
+      restartPolicy: Always
+      terminationGracePeriodSeconds: 30
+      dnsPolicy: ClusterFirst
+      securityContext: {}
+      schedulerName: default-scheduler
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 25%
+      maxSurge: 25%
+  revisionHistoryLimit: 10
+  progressDeadlineSeconds: 600

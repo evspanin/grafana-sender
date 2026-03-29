@@ -1,0 +1,32 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-sender-report-config
+  namespace: ""
+data:
+  DASHBOARD_LIST: |
+    [
+      "http://grafana.monitoring.svc.cluster.local/render/d/",
+      {
+        "url": "http://grafana.monitoring.svc.cluster.local/render/d/",
+        "width": "640",
+        "height": "480"
+      }
+    ]
+  WIDTH: ""
+  HEIGHT: ""
+  REPORT_FORMAT: ""
+  REPORT_MESSAGE: ""
+  SCHEDULE: '*/3 * * * *'
+  TELEGRAM_CONFIG: |
+    {
+      "name": "Telegram-Production",
+      "url": "https://api.telegram.org/bot${TG_TOKEN}/sendDocument",
+      "file_field": "document",
+      "caption_field": "caption",
+      "payload": {
+        "chat_id": "",
+        "message_thread_id": ""
+      }
+    }
+  
